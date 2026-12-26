@@ -12,6 +12,8 @@ import java.util.Map;
 @Component
 public class ImageApiClient {
 
+    public static final String PLACEHOLDER_URL = "https://placeholder.com/404.png";
+
     @Value("${image.api.url}")
     private String apiUrl;
 
@@ -33,11 +35,11 @@ public class ImageApiClient {
 
             // Assuming API returns a JSON with "image_url" key
             String imageUrl = (String) response.get("image_url");
-            return new ImageResponse(imageUrl != null ? imageUrl : "https://placeholder.com/404.png");
+            return new ImageResponse(imageUrl != null ? imageUrl : PLACEHOLDER_URL);
 
         } catch (Exception e) {
             log.error("Failed to generate image for prompt: {}", prompt, e);
-            return new ImageResponse("https://placeholder.com/404.png");
+            return new ImageResponse(PLACEHOLDER_URL);
         }
     }
 }

@@ -41,12 +41,15 @@ public class FusionService {
 
         var imageResponse = imageApiClient.generateImage(prompt);
 
-        FusionResult entity = mapper.toEntity(msg, prompt, imageResponse);
-        entity.setId(idGenerator.generateId());
+        // The image client answers with a placeholder instead of throwing when generation fails.
+        String status = ImageApiClient.PLACEHOLDER_URL.equals(imageResponse.url()) ? "FAILED" : "SUCCESS";
+        String transactionId = String.valueOf(idGenerator.generateId());
+
+        FusionResult entity = mapper.toEntity(msg, strategy, prompt, imageResponse, transactionId, status);
 
         fusionRepo.save(entity);
 
-        log.info("Fusion completed successfully for {}", msg.marvelCharacter());
+        log.info("Fusion for {} finished with status {}, transaction {}", msg.marvelCharacter(), status, transactionId);
         return entity;
     }
 }

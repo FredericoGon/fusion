@@ -16,9 +16,12 @@ import java.util.UUID;
 public class FusionResult {
 
     @Id
-    @GeneratedValue(generator = "UUID")
+    @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id", updatable = false, nullable = false, columnDefinition = "uuid")
     private UUID id;
+
+    @Column(name = "transaction_id", nullable = false, unique = true, updatable = false)
+    private String transactionId;
 
     @Column(name = "character_name", nullable = false)
     private String marvelCharacter;
