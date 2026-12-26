@@ -1,0 +1,78 @@
+{
+  "files": {
+    "src/main/java/com/demo/fusion/FusionApplication.java": {
+      "checkstyle:MissingJavadocType": 1
+    },
+    "src/main/java/com/demo/fusion/client/ApiClient.java": {
+      "checkstyle:MissingJavadocType": 1
+    },
+    "src/main/java/com/demo/fusion/client/ApiClientFactory.java": {
+      "checkstyle:MissingJavadocType": 1
+    },
+    "src/main/java/com/demo/fusion/client/ImageApiClient.java": {
+      "checkstyle:MissingJavadocType": 1
+    },
+    "src/main/java/com/demo/fusion/client/MarvelApiClient.java": {
+      "checkstyle:MissingJavadocType": 1,
+      "errorprone:DefaultCharset": 1,
+      "errorprone:EffectivelyPrivate": 4
+    },
+    "src/main/java/com/demo/fusion/config/KafkaConsumerConfig.java": {
+      "checkstyle:MissingJavadocType": 1
+    },
+    "src/main/java/com/demo/fusion/config/KafkaTopics.java": {
+      "checkstyle:MissingJavadocType": 1
+    },
+    "src/main/java/com/demo/fusion/controller/FusionResultController.java": {
+      "checkstyle:MissingJavadocType": 1
+    },
+    "src/main/java/com/demo/fusion/mapper/FusionResultMapper.java": {
+      "checkstyle:MissingJavadocType": 1
+    },
+    "src/main/java/com/demo/fusion/model/dto/CharacterData.java": {
+      "checkstyle:MissingJavadocType": 1
+    },
+    "src/main/java/com/demo/fusion/model/dto/ImageResponse.java": {
+      "checkstyle:MissingJavadocType": 1
+    },
+    "src/main/java/com/demo/fusion/model/entity/FusionResult.java": {
+      "checkstyle:MissingJavadocType": 1
+    },
+    "src/main/java/com/demo/fusion/model/enums/StrategyType.java": {
+      "checkstyle:MissingJavadocType": 1,
+      "errorprone:StringCaseLocaleUsage": 1
+    },
+    "src/main/java/com/demo/fusion/repository/FusionResultRepository.java": {
+      "checkstyle:MissingJavadocType": 1
+    },
+    "src/main/java/com/demo/fusion/service/FusionResultService.java": {
+      "checkstyle:MissingJavadocType": 1,
+      "errorprone:JdkObsolete": 1
+    },
+    "src/main/java/com/demo/fusion/service/FusionService.java": {
+      "checkstyle:MissingJavadocType": 1,
+      "errorprone:StringCaseLocaleUsage": 1
+    },
+    "src/main/java/com/demo/fusion/service/SourceType.java": {
+      "checkstyle:MissingJavadocType": 1
+    },
+    "src/main/java/com/demo/fusion/strategy/BalancedPromptStrategy.java": {
+      "checkstyle:MissingJavadocType": 1
+    },
+    "src/main/java/com/demo/fusion/strategy/HumorPromptStrategy.java": {
+      "checkstyle:MissingJavadocType": 1
+    },
+    "src/main/java/com/demo/fusion/strategy/PowerFocusStrategy.java": {
+      "checkstyle:MissingJavadocType": 1
+    },
+    "src/main/java/com/demo/fusion/strategy/PromptStrategy.java": {
+      "checkstyle:MissingJavadocType": 1
+    },
+    "src/main/java/com/demo/fusion/strategy/PromptStrategyContext.java": {
+      "checkstyle:MissingJavadocType": 1
+    },
+    "src/main/java/com/demo/fusion/util/PromptBuilder.java": {
+      "checkstyle:MissingJavadocType": 1
+    }
+  }
+}

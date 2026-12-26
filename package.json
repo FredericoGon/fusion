@@ -1,0 +1,8 @@
+{
+  "devDependencies": {
+    "@fredericogon/numenor": "0.5.0"
+  },
+  "scripts": {
+    "check": "numenor check"
+  }
+}
