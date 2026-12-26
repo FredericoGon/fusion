@@ -17,4 +17,6 @@ Look up a result by its transaction ID, which the app logs when a fusion finishe
 curl -i http://localhost:8080/api/fusion/by-transaction/1
 ```
 
-To process real requests, run a Kafka broker on `localhost:9092`, copy `.env.example` to `.env` and fill in the keys, and point `image.api.url` in `application.properties` at a real model. Without a broker the app keeps logging connection warnings. Without a working image API each fusion is stored as `FAILED`.
+The API description is generated from the code: Swagger UI at http://localhost:8080/swagger-ui.html, and the OpenAPI document at http://localhost:8080/v3/api-docs.
+
+To process real requests, run a Kafka broker on `localhost:9092` and send messages like [requestExample.json](src/main/resources/templates/requestExample.json) to the `fusion.requests` topic, copy `.env.example` to `.env` and fill in the keys, and point `image.api.url` in `application.properties` at a real model. Without a broker the app keeps logging connection warnings. Without a working image API each fusion is stored as `FAILED`.
