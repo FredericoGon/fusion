@@ -31,3 +31,80 @@ The project follows [Númenor](https://github.com/FredericoGon/numenor); see [do
 npm ci
 npm run check
 ```
+
+## Make a private copy for a trial
+
+Agents and tools that change code should work on a throwaway copy, never on this repository. This makes one whose `origin` is a folder on your computer, so a push can't reach GitHub:
+
+```bash
+mkdir -p ~/trials/fusion && cd ~/trials/fusion
+git clone --bare https://github.com/FredericoGon/fusion.git origin.git
+git clone origin.git app && cd app
+npm ci && npm run check
+```
+
+Delete `~/trials/fusion` when you are done.
+
+### With Isengard
+
+[Isengard](https://github.com/FredericoGon/palantir/tree/main/engine) runs agents on tickets. These steps are for Linux with `bwrap`, in the copy's `app` folder.
+
+1. Install it and tell it how to prepare and check the project. This example uses Codex:
+
+   ```bash
+   npm install --save-dev --save-exact @fredericogon/isengard
+   mkdir -p .isengard .sandcastle .scratch/trial/issues
+   cat > .isengard/config.json <<'EOF'
+   {
+     "providers": [{ "name": "codex" }],
+     "setup": ["npm ci", "./mvnw -B -q -DskipTests test-compile"],
+     "check": ["npm run check"]
+   }
+   EOF
+   ```
+
+2. Keep Maven's downloads between commands. Each command in the sandbox starts with an empty `/home/<you>`, where Java looks for `~/.m2`, so without this every check downloads everything again:
+
+   ```bash
+   echo 'MAVEN_ARGS=-Dmaven.repo.local=/home/agent/.m2/repository' > .sandcastle/.env
+   printf '%s\n' .sandcastle/.env .sandcastle/logs/ .sandcastle/worktrees/ >> .gitignore
+   ```
+
+3. Isengard opens pull requests with `gh`, which has no repository to use here. Put a stand-in first on your `PATH`, and keep Isengard's own files out of your home:
+
+   ```bash
+   mkdir -p ../bin ../isengard-home
+   cat > ../bin/gh <<'EOF'
+   #!/bin/sh
+   case "$1 $2" in
+     "repo view") echo '{"visibility":"PRIVATE"}' ;;
+     "pr list") echo '[]' ;;
+     "pr create") echo 'https://github.com/example/trial/pull/1' ;;
+     *) exit 1 ;;
+   esac
+   EOF
+   chmod +x ../bin/gh
+   export PATH="$(realpath ../bin):$PATH" ISENGARD_HOME="$(realpath ../isengard-home)"
+   npx --no isengard login codex
+   ```
+
+4. Write a ticket in `.scratch/trial/issues/01-<name>.md`, commit, push and run it:
+
+   ```markdown
+   # 01: What to add
+
+   **What to build:** One or two sentences.
+
+   **Blocked by:** None
+
+   **Status:** ready-for-agent
+
+   - [ ] Something that can be checked
+   ```
+
+   ```bash
+   git add -A && git commit -m "Set up the trial" && git push
+   npx --no isengard run trial/01
+   ```
+
+The result is a branch, `sandcastle/trial/01-<name>`, in the copy and its `origin.git`.
