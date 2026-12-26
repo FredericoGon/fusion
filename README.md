@@ -47,30 +47,39 @@ Delete `~/trials/fusion` when you are done.
 
 ### With Isengard
 
-[Isengard](https://github.com/FredericoGon/palantir/tree/main/engine) runs agents on tickets. These steps are for Linux with `bwrap`, in the copy's `app` folder.
+[Isengard](https://github.com/FredericoGon/palantir/tree/main/engine) runs agents on tickets. Here they run in Docker, on Linux or a Mac, with [Colima](https://github.com/abiosoft/colima) as the engine. [.sandcastle/Dockerfile](.sandcastle/Dockerfile) holds what an agent needs: JDK 21, Node 22 and Claude Code, the only agent Isengard runs in Docker. Work in the copy's `app` folder.
 
-1. Install it and tell it how to prepare and check the project. This example uses Codex:
+1. Start Docker and build the image. The name must be `sandcastle:` plus the folder's name. The image takes about 2 GB of disk space:
+
+   ```bash
+   colima start
+   docker build --build-arg AGENT_UID=$(id -u) --build-arg AGENT_GID=$(id -g) -t sandcastle:app .sandcastle
+   ```
+
+   On Linux, start Colima only when `/dev/kvm` exists: without hardware virtualisation, which is a BIOS setting, it is very slow and can crash. If `docker` can't find the engine, run `export DOCKER_CONTEXT=colima` first. Colima shares only your home folder with containers, so keep the copy inside it.
+
+2. Install Isengard and tell it how to prepare and check the project:
 
    ```bash
    npm install --save-dev --save-exact @fredericogon/isengard
-   mkdir -p .isengard .sandcastle .scratch/trial/issues
+   mkdir -p .isengard .scratch/trial/issues
    cat > .isengard/config.json <<'EOF'
    {
-     "providers": [{ "name": "codex" }],
+     "sandbox": "docker",
+     "providers": [{ "name": "claude-code" }],
      "setup": ["npm ci", "./mvnw -B -q -DskipTests test-compile"],
      "check": ["npm run check"]
    }
    EOF
    ```
 
-2. Keep Maven's downloads between commands. Each command in the sandbox starts with an empty `/home/<you>`, where Java looks for `~/.m2`, so without this every check downloads everything again:
+3. Give the agent a sign-in. Run `claude setup-token`, then put the token it prints in `.sandcastle/.env`, which Git ignores:
 
    ```bash
-   echo 'MAVEN_ARGS=-Dmaven.repo.local=/home/agent/.m2/repository' > .sandcastle/.env
-   printf '%s\n' .sandcastle/.env .sandcastle/logs/ .sandcastle/worktrees/ >> .gitignore
+   cp .sandcastle/.env.example .sandcastle/.env
    ```
 
-3. Isengard opens pull requests with `gh`, which has no repository to use here. Put a stand-in first on your `PATH`, and keep Isengard's own files out of your home:
+4. Isengard opens pull requests with `gh`, which has no repository to use here. Put a stand-in first on your `PATH`, and keep Isengard's own files out of your home:
 
    ```bash
    mkdir -p ../bin ../isengard-home
@@ -85,10 +94,9 @@ Delete `~/trials/fusion` when you are done.
    EOF
    chmod +x ../bin/gh
    export PATH="$(realpath ../bin):$PATH" ISENGARD_HOME="$(realpath ../isengard-home)"
-   npx --no isengard login codex
    ```
 
-4. Write a ticket in `.scratch/trial/issues/01-<name>.md`, commit, push and run it:
+5. Write a ticket in `.scratch/trial/issues/01-<name>.md`, commit, push and run it:
 
    ```markdown
    # 01: What to add
